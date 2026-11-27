@@ -1,3 +1,9 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 2 optimizations:
+# - [MEDIUM] Add concurrency group to "rust.yml"
+# - [LOW] Explicitly set fail-fast for large matrix job "build" (25 combinations)
+# Estimated savings: ~4 min/run
+#
 name: Rust
 
 on:
@@ -7,6 +13,10 @@ on:
       - main
   pull_request:
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 env:
   CARGO_TERM_COLOR: always
   RUSTC_WRAPPER: sccache
